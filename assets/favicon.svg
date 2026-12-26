@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="봉거리 청송사과">
+  <defs>
+    <linearGradient id="fgRed" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ff6a4d"/>
+      <stop offset="0.55" stop-color="#e2332f"/>
+      <stop offset="1" stop-color="#b8182a"/>
+    </linearGradient>
+    <linearGradient id="fgLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc04a"/>
+      <stop offset="1" stop-color="#2f7d32"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#fff4e3"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#f1c9a5" stroke-width="2"/>
+  <g transform="translate(7 8) scale(0.72)">
+    <path d="M34 24C34 18 36 13 40 9" fill="none" stroke="#7a4a2a" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M36 18C37 9 46 5 55 6 54 15 46 21 36 18Z" fill="url(#fgLeaf)"/>
+    <path d="M34 24C29 17 17 17 11 27 4 38 8 56 17 63 21 67 26 65 30 62 33 60 36 60 39 62 43 65 48 67 52 63 60 56 65 38 58 27 51 17 39 17 34 24Z" fill="url(#fgRed)"/>
+    <ellipse cx="24" cy="38" rx="6" ry="11" fill="#fff" opacity=".28" transform="rotate(-22 24 38)"/>
+  </g>
+</svg>
