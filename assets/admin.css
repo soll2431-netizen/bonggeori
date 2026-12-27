@@ -1,0 +1,87 @@
+/* 봉걸이 청송사과 — 관리자 페이지 (모바일 우선, style.css 변수 공용) */
+body[data-page="admin"]{padding-bottom:0}
+body[data-page="admin"] footer.ft{padding-bottom:120px}
+body[data-page="admin"] .toast{bottom:170px;z-index:95}
+
+.adm-wrap{max-width:720px;margin:0 auto;padding:18px 14px 0}
+
+/* 로그인 화면 */
+.adm-login{margin:34px auto 0;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:26px 20px 22px;box-shadow:var(--shadow);text-align:center}
+.adm-login-mark{font-size:40px;line-height:1}
+.adm-login h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:8px 0 6px}
+.adm-login-desc{color:var(--muted);font-size:13.5px;margin:0 0 18px;line-height:1.55}
+.adm-pw{width:100%;height:54px;border:1.5px solid var(--line-2);border-radius:14px;background:#fffdf9;text-align:center;
+  font-size:24px;font-weight:800;letter-spacing:.35em;color:var(--ink);padding:0 10px 0 18px}
+.adm-pw::placeholder{font-size:15px;font-weight:700;letter-spacing:0;color:#b7a394}
+.adm-pw:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.adm-login-btn{width:100%;height:50px;margin-top:10px;font-size:16px}
+.adm-msg{min-height:22px;margin:10px 0 2px;color:var(--red);font-size:13px;font-weight:800}
+.adm-back{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:700}
+
+/* 편집 상단 */
+.adm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 0 12px}
+.adm-title{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:0 0 4px}
+.adm-sub{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.adm-sec-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px}
+.adm-sec-head h2{font-size:17px;font-weight:900;letter-spacing:-.02em;margin:0}
+.adm-count{font-size:12.5px;font-weight:800;color:var(--red);margin-left:4px}
+
+/* 저장소 연결 배너 */
+.adm-banner{border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.55;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.adm-banner b{font-weight:800}
+.adm-banner small{display:block;margin-top:3px;font-size:11.5px;font-weight:700;opacity:.85}
+.adm-banner.ok{background:var(--green-soft);border-color:#cfe1bd;color:#2f5322}
+.adm-banner.local{background:var(--amber-soft);border-color:#f0d48a;color:#6b4700}
+.adm-empty{background:#fff;border:1px dashed var(--line-2);border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-size:13px}
+
+/* 상품 카드 */
+.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 9px;overflow:hidden;box-shadow:0 2px 8px rgba(110,50,20,.04)}
+.acard>summary{display:flex;align-items:center;gap:10px;padding:9px 11px;cursor:pointer;list-style:none;min-height:64px}
+.acard>summary::-webkit-details-marker{display:none}
+.athumb{width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f6ece0}
+.asum{flex:1;min-width:0}
+.aname{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ameta{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aprice-preview{color:var(--red);font-weight:800}
+.astatus{font-weight:800}
+.astatus.st-in{color:var(--green)}
+.astatus.st-out{color:var(--amber)}
+.astatus.st-hidden{color:var(--muted)}
+.acaret{flex:none;font-size:11.5px;font-weight:800;color:var(--red);background:var(--red-soft);border-radius:999px;padding:5px 9px}
+.acard[open] .acaret{background:var(--cream);color:#7a4a2a}
+
+.afields{border-top:1px solid var(--line);padding:11px 11px 12px;display:flex;flex-direction:column;gap:10px}
+.af{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:#7a4a2a;min-width:0}
+.af-label{font-size:12px;font-weight:800;color:#7a4a2a}
+.af input,.af select,.af textarea{width:100%;height:44px;border:1.5px solid var(--line-2);border-radius:11px;background:#fffdf9;
+  font-size:15px;font-weight:600;color:var(--ink);padding:0 10px;font-family:inherit}
+.af textarea{height:auto;min-height:78px;padding:9px 10px;line-height:1.5;resize:vertical}
+.af input:focus,.af select:focus,.af textarea:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.af-row-3{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:420px){.af-row-3{grid-template-columns:1fr 1fr}.af-row-3 .af:last-child{grid-column:1 / -1}}
+.hint{font-size:11.5px;font-weight:800;color:var(--red);min-height:14px}
+.aimg-row{display:flex;align-items:center;gap:10px}
+.apreview{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line);flex:none;background:#f6ece0}
+.aimg-row select{flex:1;min-width:0}
+.af-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.asku{font-size:11px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.danger{background:#fff;border:1px solid #e6b3ad;color:var(--red);flex:none}
+.adm-add{width:100%;height:46px;margin-top:2px;font-size:14.5px}
+.adm-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 12px 14px;display:flex;flex-direction:column;gap:11px}
+
+/* 하단 고정 액션 바 */
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(251,246,238,.97);
+  border-top:1px solid var(--line);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.adm-bar-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.adm-save{width:100%;height:46px;font-size:15.5px}
+.adm-save:disabled{opacity:.6}
+.adm-bar-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.adm-bar-row .btn{height:38px;font-size:12.5px;padding:0 8px}
+@media (min-width:700px){
+  .adm-wrap{max-width:760px}
+  .adm-bar-in{max-width:760px}
+  .adm-bar-row{grid-template-columns:repeat(4,1fr)}
+}

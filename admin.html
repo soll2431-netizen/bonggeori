@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 | 봉걸이 청송사과</title>
+<meta name="description" content="봉걸이 청송사과 관리자">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bonggeori-apple.example/admin.html">
+<meta name="theme-color" content="#7a1b12">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="봉걸이 청송사과">
+<meta property="og:title" content="관리자 | 봉걸이 청송사과">
+<meta property="og:description" content="봉걸이 청송사과 관리자">
+<meta property="og:url" content="https://bonggeori-apple.example/admin.html">
+<meta property="og:image" content="https://bonggeori-apple.example/images/real/orchard_red.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/admin.css">
+
+</head>
+<body data-page="admin">
+<header class="hdr">
+  <div class="wrap hdr-inner">
+    <a class="logo" href="/"><span class="logo-mark">봉걸이</span><span class="logo-sub">청송사과</span></a>
+    <nav aria-label="주요 메뉴"><a href="/">홈</a><a href="/products.html">사과 담기</a><a href="/about.html">농장 이야기</a><a href="/order.html">주문 안내</a><a class="cta" href="tel:01093714218" data-tel-link data-tel-label="">010-9371-4218</a></nav>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav"><a href="/">홈</a><a href="/products.html">사과 담기</a><a href="/about.html">농장 이야기</a><a href="/order.html">주문 안내</a><a href="tel:01093714218" data-tel-link data-tel-label="전화 주문">전화 주문 010-9371-4218</a></div>
+</header>
+<main>
+
+<div class="adm-wrap">
+  <section id="login-view" class="adm-login">
+    <div class="adm-login-mark" aria-hidden="true">🍎</div>
+    <h1>관리자 로그인</h1>
+    <p class="adm-login-desc">상품 가격과 판매 정보를 바꾸려면<br>비밀번호 4자리를 입력해 주세요.</p>
+    <form id="login-form" autocomplete="off">
+      <input id="login-pw" class="adm-pw" type="password" inputmode="numeric" maxlength="8" placeholder="비밀번호 4자리" aria-label="관리자 비밀번호" autocomplete="off">
+      <button class="btn primary adm-login-btn" type="submit">로그인</button>
+    </form>
+    <p class="adm-msg" id="login-msg" role="alert"></p>
+    <a class="adm-back" href="/">← 사이트로 돌아가기</a>
+  </section>
+
+  <section id="editor-view" hidden>
+    <div class="adm-top">
+      <div>
+        <h1 class="adm-title">상품·판매 설정</h1>
+        <p class="adm-sub">바꾼 내용은 <b>저장하고 사이트에 반영</b>을 누르면 사이트 전체에 적용됩니다.</p>
+      </div>
+      <button class="btn ghost sm" type="button" id="logout-btn">로그아웃</button>
+    </div>
+    <div class="adm-banner" id="store-banner" role="status"></div>
+
+    <div class="adm-sec-head">
+      <h2>상품 목록 <span class="adm-count" id="product-count"></span></h2>
+    </div>
+    <div id="product-list"></div>
+    <button class="btn ghost adm-add" type="button" id="add-product">＋ 새 상품 추가</button>
+
+    <div class="adm-sec-head"><h2>기본 설정</h2></div>
+    <div class="adm-card">
+      <div class="af-row">
+        <label class="af">배송비(원)<input id="set-fee" type="text" inputmode="numeric" placeholder="예: 3000"><small class="hint" id="hint-fee"></small></label>
+        <label class="af">무료배송 기준 금액(원)<input id="set-threshold" type="text" inputmode="numeric" placeholder="예: 50000"><small class="hint" id="hint-threshold"></small></label>
+      </div>
+      <label class="af">주문 전화번호<input id="set-phone" type="tel" inputmode="tel" placeholder="예: 010-9371-4218"></label>
+      <label class="af">카카오톡 문의 링크 (주소)<input id="set-kakao" type="url" inputmode="url" placeholder="비워 두면 전화로 연결됩니다"></label>
+      <label class="af">안내 문구<textarea id="set-notice" rows="3" placeholder="비워 두면 안내 박스가 숨겨집니다"></textarea></label>
+    </div>
+  </section>
+</div>
+
+<div class="adm-bar" id="adm-bar" hidden>
+  <div class="adm-bar-in">
+    <button class="btn primary adm-save" type="button" id="save-btn">저장하고 사이트에 반영</button>
+    <div class="adm-bar-row">
+      <button class="btn ghost sm" type="button" id="reset-btn">기본값으로 복원</button>
+      <button class="btn ghost sm" type="button" id="export-btn">설정 내려받기(JSON)</button>
+      <button class="btn ghost sm" type="button" id="import-btn">설정 불러오기(JSON)</button>
+      <a class="btn ghost sm" href="/" target="_blank" rel="noopener">사이트 보기 →</a>
+    </div>
+  </div>
+</div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+
+</main>
+<footer class="ft">
+  <div class="wrap fwrap">
+    <div>
+      <div class="flogo">봉걸이 청송사과</div>
+      <p>청송 봉걸이네 농장에서 딴 사과를 상자에 담아 바로 보냅니다.</p>
+      <div class="fbtns">
+        <a class="fbtn" href="tel:01093714218" data-tel-link data-tel-label="전화">전화 010-9371-4218</a>
+        <a class="fbtn kakao" data-kakao-link href="tel:01093714218">카카오톡 문의</a>
+      </div>
+    </div>
+    <div>
+      <table aria-label="사업자 정보">
+        <tr><th>상호</th><td>봉걸이 청송사과 (봉걸이네 농장)</td><th>대표</th><td>심봉걸</td></tr>
+        <tr><th>사업자등록번호</th><td>확정 전</td><th>통신판매업</th><td>확정 전</td></tr>
+        <tr><th>주소</th><td colspan="3">경상북도 청송군</td></tr>
+        <tr><th>주문·문의</th><td colspan="3"><span data-tel-text>010-9371-4218</span> · 주문은 전화·문자·카카오톡으로 24시간 접수 (회신은 순차적으로)</td></tr>
+      </table>
+      <div class="copy">© 2026 봉걸이 청송사과 · <a href="/order.html">주문 안내</a> · <a class="admin-link" href="/admin.html">관리자</a></div>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/default-config.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>
